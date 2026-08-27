@@ -1,9 +1,58 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Joycent TTS Demo</title><style>
-:root{--bg:#f3f1ec;--card:#fff;--ink:#17211e;--muted:#65716d;--line:#dedbd3;--green:#087565;--red:#b34040;--soft:#e8f3f0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Noto Sans SC",sans-serif}header{position:sticky;top:0;z-index:3;background:#fffefcf5;border-bottom:1px solid var(--line);padding:16px 22px;backdrop-filter:blur(10px)}h1{font:26px Georgia,serif;margin:0 0 3px}.sub{color:var(--muted);margin-bottom:11px}.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}select,input,button{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 10px;color:var(--ink)}input{min-width:260px}.stats{margin-left:auto;color:var(--muted)}main{max-width:1500px;margin:18px auto;padding:0 18px 40px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(530px,1fr));gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px}.card.deleted{opacity:.58}.top{display:flex;gap:7px}.id{flex:1;font:11px/1.4 monospace;color:var(--muted);overflow-wrap:anywhere}.tag{font-size:11px;background:var(--soft);border-radius:99px;padding:3px 8px;white-space:nowrap}.text{font-size:18px;margin:12px 0}.section{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green);margin-top:11px}.audio{display:grid;grid-template-columns:175px 1fr;gap:9px;align-items:center;padding:7px 0;border-bottom:1px solid #eee}.audio small{display:block;color:var(--muted)}audio{width:100%;height:34px}.ours{background:#eff8f5;margin:0 -7px;padding:7px;border-radius:8px}.review{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--line);padding-top:11px;margin-top:11px}.active.keep{background:var(--green);color:#fff}.active.delete{background:var(--red);color:#fff}.pager{display:flex;justify-content:center;align-items:center;gap:12px;margin:22px}@media(max-width:620px){.grid{grid-template-columns:1fr}.audio{grid-template-columns:1fr}input{min-width:100%}.stats{margin-left:0}}
-</style></head><body><header><h1>Joycent Multi-accent TTS Demo</h1><div class="sub">Accent and speaker references with three baselines and Joycent. Confirmed cross-gender reference pairs are excluded.</div><div class="tools"><select id="category"><option value="">All settings</option><option value="seen_in_accent">Seen-Inherent</option><option value="unseen_in_accent">Unseen-Inherent</option><option value="unseen_cross_accent">Unseen-Cross</option></select><select id="accent"><option value="">All accents</option></select><select id="status"><option value="">Keep + Delete</option><option value="keep">Keep only</option><option value="delete">Delete only</option></select><input id="query" placeholder="Search ID, text, speaker"><button onclick="download('csv')">Export kept CSV</button><button onclick="download('json')">Export kept JSON</button><span class="stats" id="stats"></span></div></header><main><div class="grid" id="grid"></div><div class="pager"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></main><script>
-const LABEL={diffusion_TTS:'Deja Diffusion TTS',accentbox:'AccentBox',dart:'DART',ours:'Joycent (Ours)'},KEY='joycent-demo-retained-91-v1',PER=12,$=x=>document.getElementById(x),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let all=[],view=[],page=1,state=JSON.parse(localStorage.getItem(KEY)||'{}');
-const decision=x=>state[x.id]||x.decision||'delete';function player(src,label,note,ours=false){return `<div class="audio ${ours?'ours':''}"><label>${esc(label)}<small>${esc(note)}</small></label><audio controls preload="none" src="${src}"></audio></div>`}function card(x){let d=decision(x),gender=`${x.speaker_gender.gender} / ${x.accent_gender.gender}`;return `<article class="card ${d==='delete'?'deleted':''}"><div class="top"><div class="id">${esc(x.id)}</div><span class="tag">${esc(x.target_accent)}</span><span class="tag">${esc(x.category)}</span></div><div class="text">${esc(x.text)}</div><div class="section">References · speaker/accent gender: ${gender}</div>${player(x.accent_reference,'Accent reference',x.target_accent)}${player(x.speaker_reference,'Speaker reference',x.source_accent+' · speaker '+x.speaker_id)}<div class="section">Synthesized speech</div>${Object.entries(x.systems).map(([k,v])=>player(v,LABEL[k],'',k==='ours')).join('')}<div class="review"><button class="keep ${d==='keep'?'active':''}" onclick="choose('${x.id.replaceAll("'","\\'")}','keep')">Keep</button><button class="delete ${d==='delete'?'active':''}" onclick="choose('${x.id.replaceAll("'","\\'")}','delete')">Delete</button></div></article>`}
-function apply(){let q=$('query').value.toLowerCase(),cat=$('category').value,acc=$('accent').value,status=$('status').value;view=all.filter(x=>(!cat||x.category===cat)&&(!acc||x.target_accent===acc)&&(!status||decision(x)===status)&&(!q||(x.id+' '+x.text+' '+x.speaker_id).toLowerCase().includes(q)));let pages=Math.max(1,Math.ceil(view.length/PER));page=Math.min(page,pages);$('grid').innerHTML=view.slice((page-1)*PER,page*PER).map(card).join('')||'No matching samples';$('page').textContent=`${page} / ${pages}`;$('prev').disabled=page<=1;$('next').disabled=page>=pages;let keep=all.filter(x=>decision(x)==='keep').length;$('stats').textContent=`Kept ${keep} · Deleted ${all.length-keep} · Showing ${view.length}`}
-function choose(id,value){state[id]=value;localStorage.setItem(KEY,JSON.stringify(state));apply()}function retained(){return all.filter(x=>decision(x)==='keep').map(x=>({...x,decision:'keep'}))}function download(type){let rows=retained(),blob;if(type==='json')blob=new Blob([JSON.stringify(rows,null,2)],{type:'application/json'});else{let keys=['id','category','target_accent','source_accent','speaker_id','text','phones','speaker_gender','accent_gender','speaker_reference_source','accent_reference_source','speaker_reference','accent_reference','diffusion_TTS','accentbox','dart','ours'],quote=v=>'"'+String(v??'').replaceAll('"','""')+'"',lines=[keys.join(',')].concat(rows.map(x=>keys.map(k=>quote(k==='speaker_gender'?x.speaker_gender.gender:k==='accent_gender'?x.accent_gender.gender:k in x.systems?x.systems[k]:x[k])).join(',')));blob=new Blob([lines.join('\n')],{type:'text/csv'})}let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`retained_samples.${type}`;a.click();URL.revokeObjectURL(a.href)}
-fetch('data.json').then(r=>r.json()).then(d=>{all=d.items;[...new Set(all.map(x=>x.target_accent))].sort().forEach(x=>$('accent').insertAdjacentHTML('beforeend',`<option>${esc(x)}</option>`));apply()});['category','accent','status'].forEach(x=>$(x).onchange=()=>{page=1;apply()});$('query').oninput=()=>{page=1;apply()};$('prev').onclick=()=>{page--;apply()};$('next').onclick=()=>{page++;apply()};
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Joycent Multi-accent TTS Demo</title>
+  <style>
+    @font-face { font-family:"Iowan Old Style"; src:url("media/font/IowanOldStyleBT-Roman.otf") format("opentype"); font-style:normal; font-weight:400; font-display:swap; }
+    :root { --bg:#f5f6f8; --card:#fff; --ink:#24292f; --muted:#66707a; --line:#dfe3e7; --accent:#315f83; --accent-bg:#edf4f8; --ours:#eef8f4; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 "Iowan Old Style","Noto Serif SC","Songti SC",serif; }
+    header { padding:34px 24px 16px; text-align:center; }
+    h1 { margin:0 0 7px; font-size:34px; font-weight:400; line-height:1.25; }
+    .subtitle { margin:0; color:var(--muted); font-size:16px; }
+    main { width:min(1540px,calc(100% - 32px)); margin:0 auto; padding-bottom:64px; }
+    section { margin:30px 0 44px; }
+    h2 { margin:0 0 11px; font-size:26px; font-weight:400; }
+    .table-card { overflow-x:auto; background:var(--card); border-radius:10px; box-shadow:0 7px 24px rgba(28,39,49,.12); }
+    table { width:100%; min-width:1390px; border-collapse:collapse; table-layout:fixed; }
+    col.text { width:250px; } col.audio { width:190px; }
+    th,td { padding:13px 12px; border-bottom:1px solid var(--line); text-align:center; vertical-align:middle; }
+    th { position:static; background:#fafbfc; color:#3e4851; font-size:15px; font-weight:400; white-space:nowrap; }
+    tbody tr:hover td { background:#fafcfd; }
+    tr.accent-row td { padding:9px 15px; background:var(--accent-bg); color:var(--accent); font-size:16px; text-align:left; }
+    td.text-cell { padding:18px 20px; text-align:left; font-size:18px; line-height:1.7; white-space:normal; overflow-wrap:anywhere; word-break:normal; }
+    .meta { display:block; margin-top:7px; color:var(--muted); font-size:13px; line-height:1.35; }
+    td.ours { background:var(--ours); }
+    tbody tr:hover td.ours { background:#e6f4ee; }
+    audio { display:block; width:172px; height:36px; margin:0 auto; }
+    .error { padding:28px; color:#a33; background:white; border-radius:8px; }
+    @media(max-width:760px) { header{padding:26px 16px 10px} h1{font-size:28px} main{width:calc(100% - 20px)} section{margin-top:24px} h2{font-size:23px} .table-card{border-radius:7px} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Joycent Multi-accent TTS Demo</h1>
+    <p class="subtitle">Accent and speaker references with three baseline systems and Joycent.</p>
+  </header>
+  <main id="demo"></main>
+  <script>
+    const SETTINGS = [["seen_in_accent","Seen-Inherent"],["unseen_in_accent","Unseen-Inherent"],["unseen_cross_accent","Unseen-Cross"]];
+    const ACCENTS = ["Guangdong","Henan","Shanghai","Sichuan","Tianjin","Wuhan","Singapore"];
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
+    const player = path => `<audio controls preload="none" src="${esc(path)}"></audio>`;
+    function sampleRow(item) {
+      const source = item.category === "unseen_cross_accent" ? `Source: ${esc(item.source_accent)} · Speaker ${esc(item.speaker_id)}` : `Speaker ${esc(item.speaker_id)}`;
+      const text = String(item.text ?? "").replace(/\s+/g, "");
+      return `<tr><td class="text-cell">${esc(text)}<span class="meta">${source}</span></td><td>${player(item.accent_reference)}</td><td>${player(item.speaker_reference)}</td><td class="ours">${player(item.systems.ours)}</td><td>${player(item.systems.accentbox)}</td><td>${player(item.systems.diffusion_TTS)}</td><td>${player(item.systems.dart)}</td></tr>`;
+    }
+    function settingSection(items,key,title) {
+      const subset=items.filter(item=>item.category===key); if(!subset.length)return ""; let rows="";
+      for(const accent of ACCENTS) { const group=subset.filter(item=>String(item.target_accent).toLowerCase()===accent.toLowerCase()); if(!group.length)continue; rows+=`<tr class="accent-row"><td colspan="7">${esc(accent)}</td></tr>`+group.map(sampleRow).join(""); }
+      return `<section><h2>${title}</h2><div class="table-card"><table><colgroup><col class="text"><col class="audio" span="6"></colgroup><thead><tr><th>Text</th><th>Accent ref</th><th>Speaker ref</th><th>Joycent</th><th>AccentBox</th><th>Deja Diffusion TTS</th><th>DART</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+    }
+    fetch("retained_samples_40.json").then(response=>{if(!response.ok)throw new Error(`HTTP ${response.status}`);return response.json()}).then(items=>{document.getElementById("demo").innerHTML=SETTINGS.map(([key,title])=>settingSection(items,key,title)).join("")}).catch(error=>{document.getElementById("demo").innerHTML=`<p class="error">Unable to load demo data: ${esc(error.message)}</p>`});
+  </script>
+</body>
+</html>
