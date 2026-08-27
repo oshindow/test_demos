@@ -1,0 +1,4 @@
+listening_test.sqlite3
+listening_test.sqlite3-*
+__pycache__/
+*.pyc

@@ -1,0 +1,322 @@
+[
+  {
+    "id": "seen_in_accent__tgt-Guangdong__src-Guangdong__spk-200__03__G0043_S0002_0_SPK023_1161-57_1164-1",
+    "category": "seen_in_accent",
+    "target_accent": "Guangdong",
+    "source_accent": "Guangdong",
+    "speaker_id": 200,
+    "text": "它 这 种 就 是 第 三 人 称 我 就 比 较 少 玩",
+    "phones": "sil t a1 zh e4 zh ong3 j iu4 sh ix4 d i4 s an1 r en2 ch eng1 uo3 j iu4 b i3 j iao4 sh ao3 uan2 sil",
+    "speaker_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Guangzhou_Cantonese_Scripted_Speech_Corpus_Daily_Use_Sentence/WAV/G0067/G0067_S0534.wav",
+    "accent_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Guangzhou_Cantonese_Scripted_Speech_Corpus_Daily_Use_Sentence/WAV/G0068/G0068_S0267.wav",
+    "speaker_gender": {
+      "gender": "male",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "accent_gender": {
+      "gender": "male",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "speaker_reference": "audio/refs/36e19f8a90c8b1a286e6.wav",
+    "accent_reference": "audio/refs/b4e57fd5d27b01cfbb75.wav",
+    "systems": {
+      "diffusion_TTS": "audio/systems/diffusion_TTS/6ee72e59eba7b451.wav",
+      "accentbox": "audio/systems/accentbox/6ee72e59eba7b451.wav",
+      "dart": "audio/systems/dart/6ee72e59eba7b451.wav",
+      "ours": "audio/systems/ours/6ee72e59eba7b451.wav"
+    },
+    "decision": "keep"
+  },
+  {
+    "id": "seen_in_accent__tgt-Guangdong__src-Guangdong__spk-200__08__G0009_1_S0179",
+    "category": "seen_in_accent",
+    "target_accent": "Guangdong",
+    "source_accent": "Guangdong",
+    "speaker_id": 200,
+    "text": "关 咗 个 天 窗 通 风",
+    "phones": "sil g uan1 z uo5 g e5 t ian1 ch uang1 t ong1 f eng1 sil",
+    "speaker_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Guangzhou_Cantonese_Scripted_Speech_Corpus_Daily_Use_Sentence/WAV/G0067/G0067_S0534.wav",
+    "accent_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Guangzhou_Cantonese_Scripted_Speech_Corpus_Daily_Use_Sentence/WAV/G0071/G0071_S0516.wav",
+    "speaker_gender": {
+      "gender": "male",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "accent_gender": {
+      "gender": "male",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "speaker_reference": "audio/refs/36e19f8a90c8b1a286e6.wav",
+    "accent_reference": "audio/refs/1f1fd56902492d05895e.wav",
+    "systems": {
+      "diffusion_TTS": "audio/systems/diffusion_TTS/337b24a8467ae2b8.wav",
+      "accentbox": "audio/systems/accentbox/337b24a8467ae2b8.wav",
+      "dart": "audio/systems/dart/337b24a8467ae2b8.wav",
+      "ours": "audio/systems/ours/337b24a8467ae2b8.wav"
+    },
+    "decision": "keep"
+  },
+  {
+    "id": "seen_in_accent__tgt-Tianjin__src-Tianjin__spk-329__06__A0005_S012_0_G0006_1143-5_1146-819",
+    "category": "seen_in_accent",
+    "target_accent": "Tianjin",
+    "source_accent": "Tianjin",
+    "speaker_id": 329,
+    "text": "美 化 天 津 对 不 对 盖 的 高 楼 大 厦",
+    "phones": "sil m ei3 h ua4 t ian1 j in1 d ui4 b u2 d ui4 g ai4 d e5 g ao1 l ou2 d a4 x ia4 sil",
+    "speaker_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Tianjin_Dialect_Conversational_Speech_Corpus/wav_16k/A0004_S002_0_G0003_11.75_12.579.wav",
+    "accent_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Tianjin_Dialect_Conversational_Speech_Corpus/wav_16k/A0005_S017_0_G0005_670.904_677.021.wav",
+    "speaker_gender": {
+      "gender": "female",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "accent_gender": {
+      "gender": "female",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "speaker_reference": "audio/refs/1fb38ad7d89946e0f12b.wav",
+    "accent_reference": "audio/refs/c9959770675734b579f4.wav",
+    "systems": {
+      "diffusion_TTS": "audio/systems/diffusion_TTS/e8047343d79a1e48.wav",
+      "accentbox": "audio/systems/accentbox/e8047343d79a1e48.wav",
+      "dart": "audio/systems/dart/e8047343d79a1e48.wav",
+      "ours": "audio/systems/ours/e8047343d79a1e48.wav"
+    },
+    "decision": "keep"
+  },
+  {
+    "id": "unseen_cross_accent__tgt-Guangdong__src-singapore__spk-392__07__G0008_1_S0089",
+    "category": "unseen_cross_accent",
+    "target_accent": "Guangdong",
+    "source_accent": "singapore",
+    "speaker_id": 392,
+    "text": "合 埋 个 天 窗 帘 先",
+    "phones": "sil h e2 m ai2 g e5 t ian1 ch uang1 l ian2 x ian1 sil",
+    "speaker_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/magichub_singapore/wav_16k/G0001/A0001_S005_0_G0001_segment_0213.wav",
+    "accent_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Guangzhou_Cantonese_Scripted_Speech_Corpus_Daily_Use_Sentence/WAV/G0052/G0052_S0130.wav",
+    "speaker_gender": {
+      "gender": "female",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "accent_gender": {
+      "gender": "female",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "speaker_reference": "audio/refs/3394aedfef6dcd6d87c8.wav",
+    "accent_reference": "audio/refs/8a576fad4e79e7ae5e61.wav",
+    "systems": {
+      "diffusion_TTS": "audio/systems/diffusion_TTS/528aaa4ebb30925c.wav",
+      "accentbox": "audio/systems/accentbox/528aaa4ebb30925c.wav",
+      "dart": "audio/systems/dart/528aaa4ebb30925c.wav",
+      "ours": "audio/systems/ours/528aaa4ebb30925c.wav"
+    },
+    "decision": "keep"
+  },
+  {
+    "id": "unseen_cross_accent__tgt-Guangdong__src-singapore__spk-392__10__G0010_1_S0194",
+    "category": "unseen_cross_accent",
+    "target_accent": "Guangdong",
+    "source_accent": "singapore",
+    "speaker_id": 392,
+    "text": "想 听 收 藏 嘅 歌 播 啦",
+    "phones": "sil x iang3 t ing1 sh ou1 c ang2 k ai3 g e1 b o4 l a5 sil",
+    "speaker_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/magichub_singapore/wav_16k/G0001/A0001_S005_0_G0001_segment_0213.wav",
+    "accent_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Mandarin_Heavy_Accent_Conversational_Speech_Corpus/wav_16k/G0007_S0002_0_SPK034_408.23_414.468.wav",
+    "speaker_gender": {
+      "gender": "female",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "accent_gender": {
+      "gender": "female",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "speaker_reference": "audio/refs/3394aedfef6dcd6d87c8.wav",
+    "accent_reference": "audio/refs/2556a9081234ecc1a82b.wav",
+    "systems": {
+      "diffusion_TTS": "audio/systems/diffusion_TTS/f43f5bb916038e3a.wav",
+      "accentbox": "audio/systems/accentbox/f43f5bb916038e3a.wav",
+      "dart": "audio/systems/dart/f43f5bb916038e3a.wav",
+      "ours": "audio/systems/ours/f43f5bb916038e3a.wav"
+    },
+    "decision": "keep"
+  },
+  {
+    "id": "unseen_cross_accent__tgt-Henan__src-Sichuan__spk-376__10__A0001_S002_0_G0002_414-18_416-188",
+    "category": "unseen_cross_accent",
+    "target_accent": "Henan",
+    "source_accent": "Sichuan",
+    "speaker_id": 376,
+    "text": "就 这 好 好 使 就 行",
+    "phones": "sil j iu4 zh e4 h ao3 h ao3 sh ix3 j iu4 x ing2 sil",
+    "speaker_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Mandarin_Heavy_Accent_Conversational_Speech_Corpus/wav_16k/G0055_S0002_0_SPK030_641.51_647.65.wav",
+    "accent_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Zhengzhou_Dialect_Scripted_Speech_Corpus_Daily_Use_Sentence/WAV/G0019/G0019_0_S0040.wav",
+    "speaker_gender": {
+      "gender": "male",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "accent_gender": {
+      "gender": "male",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "speaker_reference": "audio/refs/023df012bae0287ccaa0.wav",
+    "accent_reference": "audio/refs/70cd61c6fc9a3c16f8e3.wav",
+    "systems": {
+      "diffusion_TTS": "audio/systems/diffusion_TTS/2f636bfd82539c15.wav",
+      "accentbox": "audio/systems/accentbox/2f636bfd82539c15.wav",
+      "dart": "audio/systems/dart/2f636bfd82539c15.wav",
+      "ours": "audio/systems/ours/2f636bfd82539c15.wav"
+    },
+    "decision": "keep"
+  },
+  {
+    "id": "unseen_cross_accent__tgt-Sichuan__src-singapore__spk-392__09__G0013_S0003_0_SPK021_1655-42_1662-31",
+    "category": "unseen_cross_accent",
+    "target_accent": "Sichuan",
+    "source_accent": "singapore",
+    "speaker_id": 392,
+    "text": "一 个 又 一 个 的 奇 迹 在 我 们 的 生 活 里 面 出 出 现 我 们 真 的 很 幸 运",
+    "phones": "sil i2 g e5 iu4 i2 g e5 d e5 q i2 j i1 z ai4 uo3 m en5 d e5 sh eng1 h uo2 l i3 m ian4 ch u1 ch u1 x ian4 uo3 m en5 zh en1 d e5 h en3 x ing4 vn4 sil",
+    "speaker_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/magichub_singapore/wav_16k/G0001/A0001_S005_0_G0001_segment_0213.wav",
+    "accent_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Sichuan_Dialect_Scripted_Speech_Corpus_Daily_Use_Sentence/WAV/G0008/G0008_0026.wav",
+    "speaker_gender": {
+      "gender": "female",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "accent_gender": {
+      "gender": "female",
+      "method": "f0",
+      "confidence": 0.99,
+      "median_f0": 218.30353655406356
+    },
+    "speaker_reference": "audio/refs/3394aedfef6dcd6d87c8.wav",
+    "accent_reference": "audio/refs/59d7b7d72171110c79db.wav",
+    "systems": {
+      "diffusion_TTS": "audio/systems/diffusion_TTS/0d6b533fdd31d150.wav",
+      "accentbox": "audio/systems/accentbox/0d6b533fdd31d150.wav",
+      "dart": "audio/systems/dart/0d6b533fdd31d150.wav",
+      "ours": "audio/systems/ours/0d6b533fdd31d150.wav"
+    },
+    "decision": "keep"
+  },
+  {
+    "id": "unseen_in_accent__tgt-Henan__src-Henan__spk-387__10__A0001_S006_0_G0002_882-443_885-419",
+    "category": "unseen_in_accent",
+    "target_accent": "Henan",
+    "source_accent": "Henan",
+    "speaker_id": 387,
+    "text": "你 混 得 特 别 差 这 一 帮 子 人 还 孤 立 你",
+    "phones": "sil n i3 h un4 d e5 t e4 b ie2 ch a1 zh e4 i4 b ang1 z iy5 r en2 h ai2 g u1 l i4 n i3 sil",
+    "speaker_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Zhengzhou_Dialect_Scripted_Speech_Corpus_Daily_Use_Sentence/WAV/G1195/G1195_0_S0527.wav",
+    "accent_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Zhengzhou_Dialect_Scripted_Speech_Corpus_Daily_Use_Sentence/WAV/G1195/G1195_0_S0018.wav",
+    "speaker_gender": {
+      "gender": "female",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "accent_gender": {
+      "gender": "female",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "speaker_reference": "audio/refs/e7e4af162e8d6d78e076.wav",
+    "accent_reference": "audio/refs/308583e2d2f9b3e4b967.wav",
+    "systems": {
+      "diffusion_TTS": "audio/systems/diffusion_TTS/de0339cdbe6e139a.wav",
+      "accentbox": "audio/systems/accentbox/de0339cdbe6e139a.wav",
+      "dart": "audio/systems/dart/de0339cdbe6e139a.wav",
+      "ours": "audio/systems/ours/de0339cdbe6e139a.wav"
+    },
+    "decision": "keep"
+  },
+  {
+    "id": "unseen_in_accent__tgt-Tianjin__src-Tianjin__spk-391__02__A0004_S004_0_G0004_35-9_37-63",
+    "category": "unseen_in_accent",
+    "target_accent": "Tianjin",
+    "source_accent": "Tianjin",
+    "speaker_id": 391,
+    "text": "旅 馆 住 完 之 后",
+    "phones": "sil l v3 g uan3 zh u4 uan2 zh ix1 h ou4 sil",
+    "speaker_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Tianjin_Dialect_Conversational_Speech_Corpus/wav_16k/A0004_S003_0_G0004_645.26_646.21.wav",
+    "accent_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Tianjin_Dialect_Conversational_Speech_Corpus/wav_16k/A0005_S012_0_G0005_658.489_662.798.wav",
+    "speaker_gender": {
+      "gender": "female",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "accent_gender": {
+      "gender": "female",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "speaker_reference": "audio/refs/1b84a0466c5ee36db817.wav",
+    "accent_reference": "audio/refs/a17df3b3dd6ec2cffc6f.wav",
+    "systems": {
+      "diffusion_TTS": "audio/systems/diffusion_TTS/b63dd0394dad0ffe.wav",
+      "accentbox": "audio/systems/accentbox/b63dd0394dad0ffe.wav",
+      "dart": "audio/systems/dart/b63dd0394dad0ffe.wav",
+      "ours": "audio/systems/ours/b63dd0394dad0ffe.wav"
+    },
+    "decision": "keep"
+  },
+  {
+    "id": "unseen_in_accent__tgt-Tianjin__src-Tianjin__spk-391__06__A0004_S002_0_G0004_1125-047_1127-138",
+    "category": "unseen_in_accent",
+    "target_accent": "Tianjin",
+    "source_accent": "Tianjin",
+    "speaker_id": 391,
+    "text": "就 这 个 孩 子 妈 妈 家 长",
+    "phones": "sil j iu4 zh e4 g e5 h ai2 z iy5 m a1 m a5 j ia1 zh ang3 sil",
+    "speaker_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Tianjin_Dialect_Conversational_Speech_Corpus/wav_16k/A0004_S003_0_G0004_645.26_646.21.wav",
+    "accent_reference_source": "/data2/xintong/mandarin_accent/magichub_multiaccent/Tianjin_Dialect_Conversational_Speech_Corpus/wav_16k/A0004_S004_0_G0003_160.85_164.259.wav",
+    "speaker_gender": {
+      "gender": "female",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "accent_gender": {
+      "gender": "female",
+      "method": "metadata",
+      "confidence": 1,
+      "median_f0": null
+    },
+    "speaker_reference": "audio/refs/1b84a0466c5ee36db817.wav",
+    "accent_reference": "audio/refs/03f5d7a1ca223392052e.wav",
+    "systems": {
+      "diffusion_TTS": "audio/systems/diffusion_TTS/908c7483e0b17a67.wav",
+      "accentbox": "audio/systems/accentbox/908c7483e0b17a67.wav",
+      "dart": "audio/systems/dart/908c7483e0b17a67.wav",
+      "ours": "audio/systems/ours/908c7483e0b17a67.wav"
+    },
+    "decision": "keep"
+  }
+]
