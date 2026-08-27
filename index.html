@@ -13,9 +13,10 @@
     h1 { margin:0 0 7px; font-size:34px; font-weight:400; line-height:1.25; }
     .subtitle { margin:0; color:var(--muted); font-size:16px; }
     main { width:min(1540px,calc(100% - 32px)); margin:0 auto; padding-bottom:64px; }
-    section { margin:30px 0 44px; }
-    h2 { margin:0 0 11px; font-size:26px; font-weight:400; }
-    .table-card { overflow-x:auto; background:var(--card); border-radius:10px; box-shadow:0 7px 24px rgba(28,39,49,.12); }
+    section { margin:34px 0 48px; }
+    h2 { margin:0 0 22px; text-align:center; font-size:28px; font-weight:400; }
+    .table-card { padding:30px 26px 34px; background:var(--card); border-radius:7px; box-shadow:0 8px 25px rgba(28,39,49,.14); }
+    .table-responsive { overflow-x:auto; }
     table { width:100%; min-width:1390px; border-collapse:collapse; table-layout:fixed; }
     col.text { width:250px; } col.audio { width:190px; }
     th,td { padding:13px 12px; border-bottom:1px solid var(--line); text-align:center; vertical-align:middle; }
@@ -28,7 +29,7 @@
     tbody tr:hover td.ours { background:#e6f4ee; }
     audio { display:block; width:172px; height:36px; margin:0 auto; }
     .error { padding:28px; color:#a33; background:white; border-radius:8px; }
-    @media(max-width:760px) { header{padding:26px 16px 10px} h1{font-size:28px} main{width:calc(100% - 20px)} section{margin-top:24px} h2{font-size:23px} .table-card{border-radius:7px} }
+    @media(max-width:760px) { header{padding:26px 16px 10px} h1{font-size:28px} main{width:calc(100% - 20px)} section{margin-top:24px} h2{font-size:24px;margin-bottom:17px} .table-card{padding:24px 14px 25px} }
   </style>
 </head>
 <body>
@@ -50,7 +51,7 @@
     function settingSection(items,key,title) {
       const subset=items.filter(item=>item.category===key); if(!subset.length)return ""; let rows="";
       for(const accent of ACCENTS) { const group=subset.filter(item=>String(item.target_accent).toLowerCase()===accent.toLowerCase()); if(!group.length)continue; rows+=`<tr class="accent-row"><td colspan="7">${esc(accent)}</td></tr>`+group.map(sampleRow).join(""); }
-      return `<section><h2>${title}</h2><div class="table-card"><table><colgroup><col class="text"><col class="audio" span="6"></colgroup><thead><tr><th>Text</th><th>Accent ref</th><th>Speaker ref</th><th>Joycent</th><th>AccentBox</th><th>Deja Diffusion TTS</th><th>DART</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+      return `<section><div class="table-card"><h2>${title}</h2><div class="table-responsive"><table><colgroup><col class="text"><col class="audio" span="6"></colgroup><thead><tr><th>Text</th><th>Accent ref</th><th>Speaker ref</th><th>Joycent</th><th>AccentBox</th><th>Deja Diffusion TTS</th><th>DART</th></tr></thead><tbody>${rows}</tbody></table></div></div></section>`;
     }
     fetch("retained_samples_40.json").then(response=>{if(!response.ok)throw new Error(`HTTP ${response.status}`);return response.json()}).then(items=>{document.getElementById("demo").innerHTML=SETTINGS.map(([key,title])=>settingSection(items,key,title)).join("")}).catch(error=>{document.getElementById("demo").innerHTML=`<p class="error">Unable to load demo data: ${esc(error.message)}</p>`});
   </script>
